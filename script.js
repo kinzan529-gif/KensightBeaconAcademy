@@ -1,507 +1,353 @@
-// ===============================
-// KBIT WEBSITE - SHARED HEADER
-// ===============================
-
-const header = `
-<header class="header">
-  <div class="container navbar">
-
-    <!-- LOGO / BRAND -->
-    <a class="brand" href="index.html">
-      <img
-        class="brand-logo"
-        src="images/logo (1).png"
-        alt="KBIT Logo"
-      >
-
-      <div class="brand-text">
-        <strong>KENSIGHT BEACON</strong>
-        <span>INSTITUTE OF TECHNOLOGY</span>
-      </div>
-    </a>
-
-    <!-- MOBILE MENU BUTTON -->
-    <button
-      class="mobile-toggle"
-      id="mobileToggle"
-      type="button"
-      aria-label="Open Menu"
-    >
-      ☰
-    </button>
-
-    <!-- NAVIGATION -->
-    <ul class="nav-links" id="navLinks">
-
-      <li>
-        <a href="index.html">Home</a>
-      </li>
-
-      <li>
-        <a href="about.html">About KBIT</a>
-      </li>
-
-      <li>
-        <a href="courses.html">Courses</a>
-      </li>
-
-      <li>
-        <a href="admissions.html">Admissions</a>
-      </li>
-
-      <li>
-        <a href="why-kbit.html">Why KBIT</a>
-      </li>
-
-      <li>
-        <a href="contact.html">Contact</a>
-      </li>
-
-    </ul>
-
-    <!-- APPLY BUTTON -->
-    <a
-      class="btn btn-gold nav-apply"
-      href="admissions.html"
-    >
-      APPLY NOW
-    </a>
-
-  </div>
-</header>
-`;
-
-
-// ===============================
-// KBIT WEBSITE - SHARED FOOTER
-// ===============================
-
-const footer = `
-<footer class="footer">
-
-  <div class="container footer-grid">
-
-    <!-- BRAND -->
-    <div>
-      <img
-        src="images/logo (1).png"
-        alt="KBIT Logo"
-        style="width:90px; margin-bottom:15px;"
-      >
-
-      <h3>
-        Kensight Beacon Institute of Technology
-      </h3>
-
-      <p>
-        Guiding Innovation.<br>
-        Empowering Futures.
-      </p>
-    </div>
-
-
-    <!-- QUICK LINKS -->
-    <div>
-
-      <h3>Quick Links</h3>
-
-      <a href="index.html">Home</a>
-      <a href="about.html">About KBIT</a>
-      <a href="courses.html">Courses</a>
-      <a href="admissions.html">Admissions</a>
-      <a href="why-kbit.html">Why KBIT</a>
-      <a href="contact.html">Contact Us</a>
-
-    </div>
-
-
-    <!-- COURSES -->
-    <div>
-
-      <h3>Our Courses</h3>
-
-      <a href="courses.html">Office Automation</a>
-      <a href="courses.html">Graphic Designing</a>
-      <a href="courses.html">Web Development</a>
-      <a href="courses.html">Digital Marketing</a>
-      <a href="courses.html">Python Programming</a>
-      <a href="courses.html">View All Courses</a>
-
-    </div>
-
-
-    <!-- CONTACT -->
-    <div>
-
-      <h3>Get In Touch</h3>
-
-      <p>
-        📞 0301-9576141
-      </p>
-
-      <p>
-        📍 Fateh Jang, Attock,<br>
-        Punjab, Pakistan
-      </p>
-
-      <p>
-        ✉ info@kbit.edu.pk
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="container copyright">
-
-    © 2026 Kensight Beacon Institute of Technology
-    (KBIT). All Rights Reserved.
-
-  </div>
-
-</footer>
-`;
-
-
-// ===============================
-// INSERT HEADER
-// ===============================
-
-const headerContainer =
-  document.getElementById("site-header");
-
-if (headerContainer) {
-  headerContainer.innerHTML = header;
-}
-
-
-// ===============================
-// INSERT FOOTER
-// ===============================
-
-const footerContainer =
-  document.getElementById("site-footer");
-
-if (footerContainer) {
-  footerContainer.innerHTML = footer;
-}
-
-
-// ===============================
-// MOBILE NAVIGATION
-// ===============================
-
-const mobileToggle =
-  document.getElementById("mobileToggle");
-
-const navLinks =
-  document.getElementById("navLinks");
-
-if (mobileToggle && navLinks) {
-
-  mobileToggle.addEventListener("click", function () {
-
-    navLinks.classList.toggle("open");
-
-  });
-
-}
-
-
-// ===============================
-// ACTIVE NAVIGATION LINK
-// ===============================
-
-let currentPage =
-  window.location.pathname.split("/").pop();
-
-if (!currentPage) {
-  currentPage = "index.html";
-}
-
-const navigationLinks =
-  document.querySelectorAll(".nav-links a");
-
-navigationLinks.forEach(function (link) {
-
-  const linkPage =
-    link.getAttribute("href");
-
-  if (linkPage === currentPage) {
-
-    link.classList.add("active");
-
+/**
+ * Kensight Beacon Institute of Technology (KBIT)
+ * Shared website interactions
+ *
+ * This file contains only reusable interface behaviour:
+ * - mobile navigation
+ * - active navigation state
+ * - back-to-top control
+ * - accessible frontend form feedback
+ */
+
+'use strict';
+
+const KBIT = {
+  selectors: {
+    header: '.main-header',
+    navigation: '.main-nav',
+    navigationLinks: '.main-nav a',
+    admissionForm: '#admissionForm',
+    contactForm: '#contactForm'
+  },
+
+  messages: {
+    admissionSuccess:
+      'Thank you! This frontend prototype has validated your admission application successfully. Data storage will be enabled when the backend is connected.',
+    contactSuccess:
+      'Thank you! This frontend prototype has validated your message successfully. Message delivery will be enabled when the backend is connected.',
+    formError: 'Please complete all required fields correctly before submitting.'
   }
+};
 
-});
-
-
-// ===============================
-// ADMISSION FORM
-// ===============================
-
-const admissionForm =
-  document.getElementById("admissionForm");
-
-if (admissionForm) {
-
-  admissionForm.addEventListener(
-    "submit",
-    function (event) {
-
-      event.preventDefault();
-
-      if (!admissionForm.checkValidity()) {
-
-        admissionForm.reportValidity();
-
-        return;
-      }
-
-      const successMessage =
-        document.getElementById(
-          "successMessage"
-        );
-
-      if (successMessage) {
-
-        successMessage.style.display =
-          "block";
-
-        successMessage.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
-      }
-
-    }
-  );
-
+/** Return the current HTML file name, including GitHub Pages home routes. */
+function getCurrentPage() {
+  const page = window.location.pathname.split('/').pop();
+  return page || 'index.html';
 }
 
+/** Add an active state and aria-current to the current navigation link. */
+function initialiseActiveNavigation() {
+  const currentPage = getCurrentPage();
 
-// ===============================
-// CONTACT FORM
-// ===============================
+  document.querySelectorAll(KBIT.selectors.navigationLinks).forEach((link) => {
+    const linkPage = link.getAttribute('href');
+    const isCurrentPage = linkPage === currentPage;
 
-const contactForm =
-  document.getElementById("contactForm");
+    link.classList.toggle('active', isCurrentPage);
 
-if (contactForm) {
-
-  contactForm.addEventListener(
-    "submit",
-    function (event) {
-
-      event.preventDefault();
-
-      if (!contactForm.checkValidity()) {
-
-        contactForm.reportValidity();
-
-        return;
-      }
-
-      alert(
-        "Thank you! Your message has been received."
-      );
-
-      contactForm.reset();
-
+    if (isCurrentPage) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
     }
-  );
-
+  });
 }
-/* =========================================================
-   KBIT ADMISSION POPUP
-   SHOW ONLY ONCE PER WEBSITE VISIT
-========================================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+/** Create and control the responsive navigation menu. */
+function initialiseMobileNavigation() {
+  const header = document.querySelector(KBIT.selectors.header);
+  const navigation = document.querySelector(KBIT.selectors.navigation);
 
-  // Agar popup is visit mein pehle show ho chuka hai,
-  // to dobara kisi page par show nahi hoga.
-  if (sessionStorage.getItem("kbitAdmissionPopupShown")) {
+  if (!header || !navigation || header.querySelector('.mobile-toggle')) {
     return;
   }
 
+  navigation.id = 'primary-navigation';
 
-  const popupHTML = `
+  const toggleButton = document.createElement('button');
+  toggleButton.className = 'mobile-toggle';
+  toggleButton.type = 'button';
+  toggleButton.setAttribute('aria-label', 'Open navigation menu');
+  toggleButton.setAttribute('aria-controls', navigation.id);
+  toggleButton.setAttribute('aria-expanded', 'false');
+  toggleButton.innerHTML = '<span aria-hidden="true">☰</span>';
+
+  navigation.before(toggleButton);
+
+  const closeMenu = () => {
+    navigation.classList.remove('is-open');
+    toggleButton.setAttribute('aria-expanded', 'false');
+    toggleButton.setAttribute('aria-label', 'Open navigation menu');
+    toggleButton.innerHTML = '<span aria-hidden="true">☰</span>';
+  };
+
+  toggleButton.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('is-open');
+
+    toggleButton.setAttribute('aria-expanded', String(isOpen));
+    toggleButton.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
+    toggleButton.innerHTML = isOpen
+      ? '<span aria-hidden="true">×</span>'
+      : '<span aria-hidden="true">☰</span>';
+  });
+
+  navigation.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeMenu();
+      toggleButton.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 950) {
+      closeMenu();
+    }
+  });
+}
+
+/** Add a keyboard-accessible back-to-top button. */
+function initialiseBackToTopButton() {
+  const button = document.createElement('button');
+  button.className = 'back-to-top';
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Back to top');
+  button.title = 'Back to top';
+  button.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.appendChild(button);
+
+  const updateVisibility = () => {
+    button.classList.toggle('is-visible', window.scrollY > 450);
+  };
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/** Add one subtle portfolio disclosure to every page footer. */
+function addPortfolioDisclosure() {
+  const footer = document.querySelector('.footer');
+
+  if (!footer || footer.querySelector('.portfolio-disclosure')) {
+    return;
+  }
+
+  const note = document.createElement('p');
+  note.className = 'portfolio-disclosure container';
+  note.textContent =
+    'Frontend portfolio prototype representing the future digital vision of KBIT.';
+
+  footer.appendChild(note);
+}
+
+/** Create or reuse an accessible status message for a form. */
+function getFormStatus(form) {
+  let status = form.querySelector('.form-status');
+
+  if (!status) {
+    status = document.createElement('div');
+    status.className = 'form-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.appendChild(status);
+  }
+
+  return status;
+}
+
+/** Remove invalid styling once a field becomes valid. */
+function initialiseFieldValidation(form) {
+  form.querySelectorAll('input, select, textarea').forEach((field) => {
+    field.addEventListener('input', () => {
+      if (field.checkValidity()) {
+        field.classList.remove('is-invalid');
+        field.removeAttribute('aria-invalid');
+      }
+    });
+
+    field.addEventListener('invalid', () => {
+      field.classList.add('is-invalid');
+      field.setAttribute('aria-invalid', 'true');
+    });
+  });
+}
+
+/** Handle a frontend-only form while clearly stating that no data is stored. */
+function initialisePrototypeForm(formSelector, successMessage) {
+  const form = document.querySelector(formSelector);
+
+  if (!form) {
+    return;
+  }
+
+  const status = getFormStatus(form);
+  initialiseFieldValidation(form);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    status.className = 'form-status';
+    status.textContent = '';
+
+    if (!form.checkValidity()) {
+      form.querySelectorAll(':invalid').forEach((field) => {
+        field.classList.add('is-invalid');
+        field.setAttribute('aria-invalid', 'true');
+      });
+
+      status.classList.add('is-error');
+      status.textContent = KBIT.messages.formError;
+      form.reportValidity();
+      return;
+    }
+
+    status.classList.add('is-success');
+    status.textContent = successMessage;
+    status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+
+
+/** Show the admissions announcement whenever the home page loads. */
+function initialiseAdmissionPopup() {
+  const isHomePage =
+    window.location.pathname.endsWith('/') ||
+    window.location.pathname.endsWith('/index.html');
+
+  if (!isHomePage) {
+    return;
+  }
+
+  const popupMarkup = `
     <div class="admission-popup-overlay" id="admissionPopup">
-
       <div
         class="admission-popup"
         role="dialog"
         aria-modal="true"
-        aria-label="KBIT Admissions Open"
+        aria-labelledby="admissionPopupTitle"
       >
-
-        <!-- CLOSE -->
         <button
           class="admission-popup-close"
           id="closeAdmissionPopup"
           type="button"
-          aria-label="Close popup"
-        >
-          ×
-        </button>
+          aria-label="Close admissions announcement"
+        >×</button>
 
-
-        <!-- TOP -->
         <div class="admission-popup-top">
-
-          <h2 class="admission-popup-title">
-            ADMISSIONS
-            <span>OPEN</span>
+          <h2 class="admission-popup-title" id="admissionPopupTitle">
+            ADMISSIONS <span>OPEN</span>
           </h2>
-
-          <p class="admission-popup-subtitle">
-            LIMITED SEATS — ENROLL NOW!
-          </p>
-
+          <p class="admission-popup-subtitle">LIMITED SEATS — ENROLL NOW!</p>
         </div>
 
+        <div class="admission-batch-label">BATCH TIMINGS</div>
 
-        <!-- BATCH TITLE -->
-        <div class="admission-batch-label">
-          BATCH TIMINGS
-        </div>
-
-
-        <!-- TIMINGS -->
         <div class="admission-timings">
-
           <div class="admission-time-row">
-
-            <div class="admission-time-icon">☼</div>
-
+            <div class="admission-time-icon" aria-hidden="true">☼</div>
             <div>
               <strong>MORNING BATCH</strong>
               <span>08:00 AM – 10:00 AM</span>
             </div>
-
           </div>
 
-
           <div class="admission-time-row">
-
-            <div class="admission-time-icon">◉</div>
-
+            <div class="admission-time-icon" aria-hidden="true">◉</div>
             <div>
               <strong>EVENING BATCH</strong>
               <span>03:00 PM – 05:00 PM</span>
             </div>
-
           </div>
-
 
           <div class="admission-time-row">
-
-            <div class="admission-time-icon">☾</div>
-
+            <div class="admission-time-icon" aria-hidden="true">☾</div>
             <div>
               <strong>WEEKEND BATCH</strong>
-
-              <span>
-                SAT & SUN<br>
-                10:00 AM – 02:00 PM
-              </span>
+              <span>SAT &amp; SUN<br>10:00 AM – 02:00 PM</span>
             </div>
-
           </div>
-
         </div>
 
-
-        <!-- BOTTOM -->
         <div class="admission-popup-bottom">
-
           <div class="admission-who">
-
-            <div class="admission-who-icon">
-              ♙
-            </div>
-
+            <div class="admission-who-icon" aria-hidden="true">♙</div>
             <div>
-
               <strong>Who Can Join?</strong>
-
               <p>
-                Students, job seekers, professionals and anyone
-                who wants to learn in-demand digital skills.
+                Students, job seekers, professionals and anyone who wants to
+                learn in-demand digital skills.
               </p>
-
             </div>
-
           </div>
 
-
-          <a
-            href="admissions.html"
-            class="popup-apply-btn"
-          >
-            APPLY NOW →
-          </a>
-
+          <a href="admissions.html" class="popup-apply-btn">APPLY NOW →</a>
         </div>
-
       </div>
+    </div>`;
 
-    </div>
-  `;
+  document.body.insertAdjacentHTML('beforeend', popupMarkup);
 
+  const popup = document.getElementById('admissionPopup');
+  const closeButton = document.getElementById('closeAdmissionPopup');
 
-  document.body.insertAdjacentHTML(
-    "beforeend",
-    popupHTML
-  );
+  if (!popup || !closeButton) {
+    return;
+  }
 
-
-  const popup =
-    document.getElementById("admissionPopup");
-
-  const closeButton =
-    document.getElementById("closeAdmissionPopup");
+  const closePopup = () => popup.classList.remove('show');
 
 
-  // Is visit ke liye mark kar dein ke popup show ho gaya
-  sessionStorage.setItem(
-    "kbitAdmissionPopupShown",
-    "yes"
-  );
-
-
-  // 1 second baad popup show
-  setTimeout(function () {
-    popup.classList.add("show");
+  window.setTimeout(() => {
+    popup.classList.add('show');
+    closeButton.focus();
   }, 1000);
 
-
-  // CROSS BUTTON
-  closeButton.addEventListener("click", function () {
-    popup.classList.remove("show");
-  });
-
-
-  // DARK BACKGROUND CLICK
-  popup.addEventListener("click", function (event) {
-
+  closeButton.addEventListener('click', closePopup);
+  popup.addEventListener('click', (event) => {
     if (event.target === popup) {
-      popup.classList.remove("show");
+      closePopup();
     }
-
   });
-
-
-  // ESC KEY
-  document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-      popup.classList.remove("show");
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closePopup();
     }
-
   });
+}
 
-});
+function initialiseWebsite() {
+  initialiseActiveNavigation();
+  initialiseMobileNavigation();
+  initialiseBackToTopButton();
+  initialiseAdmissionPopup();
+  addPortfolioDisclosure();
+  initialisePrototypeForm(
+    KBIT.selectors.admissionForm,
+    KBIT.messages.admissionSuccess
+  );
+  initialisePrototypeForm(
+    KBIT.selectors.contactForm,
+    KBIT.messages.contactSuccess
+  );
+}
+
+document.addEventListener('DOMContentLoaded', initialiseWebsite);
